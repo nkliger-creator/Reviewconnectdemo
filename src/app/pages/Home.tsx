@@ -2,35 +2,28 @@ import { useState, useEffect } from 'react';
 import { NavBar } from '../components/NavBar';
 import { ContentCard } from '../components/ContentCard';
 import { RatingPrompt } from '../components/RatingPrompt';
-import { useAuth } from '../context/AuthContext';
-import { Link } from 'react-router';
 import {
   contentLibrary,
   mockReviews,
   watchHistory,
-  currentUser,
 } from '../data/mockData';
 import { Play } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 export default function Home() {
-  const { user } = useAuth();
   const [showRatingPrompt, setShowRatingPrompt] = useState(false);
   const [promptContent, setPromptContent] = useState<typeof contentLibrary[0] | null>(null);
-  
-  // Check for unwatched content that needs rating (only for authenticated users)
+
   useEffect(() => {
-    if (user) {
-      const needsRating = watchHistory.find(h => h.completed && !h.rated);
-      if (needsRating) {
-        const content = contentLibrary.find(c => c.id === needsRating.contentId);
-        if (content) {
-          setPromptContent(content);
-          setShowRatingPrompt(true);
-        }
+    const needsRating = watchHistory.find(h => h.completed && !h.rated);
+    if (needsRating) {
+      const content = contentLibrary.find(c => c.id === needsRating.contentId);
+      if (content) {
+        setPromptContent(content);
+        setShowRatingPrompt(true);
       }
     }
-  }, [user]);
+  }, []);
 
   const handleRatingSubmit = (rating: number, review?: string) => {
     console.log('Rating submitted:', { rating, review, contentId: promptContent?.id });
@@ -67,36 +60,6 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white">
       <NavBar activeTab="home" />
-      
-      {/* Welcome Banner for Non-Authenticated Users */}
-      {!user && (
-        <div className="bg-gradient-to-r from-red-600 to-purple-600 py-12 mt-16">
-          <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Rate, Review, and Connect with Friends
-            </h2>
-            <p className="text-lg text-white/90 mb-6 max-w-2xl mx-auto">
-              Join Netflix Social Reviews to share your thoughts on shows and movies, 
-              discover what your friends are watching, and get personalized recommendations.
-            </p>
-            <div className="flex gap-4 justify-center">
-              <Link to="/signup">
-                <Button className="bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg">
-                  Sign Up Free
-                </Button>
-              </Link>
-              <Link to="/login">
-                <Button
-                  variant="outline"
-                  className="border-white text-white hover:bg-white hover:text-black px-8 py-6 text-lg"
-                >
-                  Sign In
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      )}
       
       {/* Hero Section */}
       <div className="relative h-[80vh] mb-8">

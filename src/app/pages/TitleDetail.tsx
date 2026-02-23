@@ -6,7 +6,6 @@ import { ReviewCard } from '../components/ReviewCard';
 import { Button } from '../components/ui/button';
 import { Textarea } from '../components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { useAuth } from '../context/AuthContext';
 import {
   contentLibrary,
   mockReviews,
@@ -17,7 +16,6 @@ import {
 import { Play, Plus, Share2, ChevronLeft, Edit3, Trash2 } from 'lucide-react';
 
 export default function TitleDetail() {
-  const { user } = useAuth();
   const { id } = useParams<{ id: string }>();
   const content = contentLibrary.find(c => c.id === id);
   
@@ -178,17 +176,8 @@ export default function TitleDetail() {
                 {/* Your Rating */}
                 <div className="bg-zinc-900 rounded-lg p-6">
                   <h3 className="text-lg font-semibold mb-4">Your Rating</h3>
-                  
-                  {!user ? (
-                    <div className="text-center py-6">
-                      <p className="text-gray-400 mb-4">Sign in to rate and review</p>
-                      <Link to="/login">
-                        <Button className="w-full bg-red-600 hover:bg-red-700">
-                          Sign In to Rate
-                        </Button>
-                      </Link>
-                    </div>
-                  ) : !userOwnReview && !isEditingReview ? (
+
+                  {!userOwnReview && !isEditingReview ? (
                     <div>
                       <StarRating rating={userRating} onChange={setUserRating} size="lg" />
                       {userRating > 0 && (

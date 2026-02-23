@@ -1,7 +1,6 @@
 import { RouterProvider } from 'react-router';
 import { router } from './routes';
 import { useEffect } from 'react';
-import { AuthProvider } from './context/AuthContext';
 
 export default function App() {
   useEffect(() => {
@@ -9,9 +8,5 @@ export default function App() {
     document.documentElement.classList.add('dark');
   }, []);
 
-  return (
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>
-  );
+  return <RouterProvider router={router} />;
 }

@@ -1,38 +1,13 @@
 import { NavBar } from '../components/NavBar';
 import { StarRating } from '../components/StarRating';
-import { currentUser, userReviews, contentLibrary, friends, allUsers } from '../data/mockData';
+import { currentUser, userReviews, contentLibrary, friends } from '../data/mockData';
 import { Settings, Users, Bell } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { Switch } from '../components/ui/switch';
-import { Link, useNavigate } from 'react-router';
-import { useAuth } from '../context/AuthContext';
-import { useEffect } from 'react';
+import { Link } from 'react-router';
 
 export default function Profile() {
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (!loading && !user) {
-      navigate('/login');
-    }
-  }, [user, loading, navigate]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
-
+  const user = { id: currentUser.id, name: currentUser.name, email: '' };
   const userReviewWithContent = userReviews.map(review => ({
     review,
     content: contentLibrary.find(c => c.id === review.contentId)!,
@@ -52,7 +27,7 @@ export default function Profile() {
               </div>
               <div>
                 <h1 className="text-3xl font-bold mb-2">{user.name}</h1>
-                <p className="text-sm text-gray-400 mb-2">{user.email}</p>
+                {user.email ? <p className="text-sm text-gray-400 mb-2">{user.email}</p> : null}
                 <div className="flex items-center gap-6 text-sm text-gray-300">
                   <div>
                     <span className="font-semibold text-white">{friends.length}</span> Friends

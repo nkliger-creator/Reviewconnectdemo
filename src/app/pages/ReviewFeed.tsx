@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useState } from 'react';
+import { Link } from 'react-router';
 import { NavBar } from '../components/NavBar';
 import { ReviewCard } from '../components/ReviewCard';
 import { ConnectionSuggestion } from '../components/ConnectionSuggestion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { useAuth } from '../context/AuthContext';
 import {
   mockReviews,
   allUsers,
@@ -16,31 +15,8 @@ import {
 import { Bell, TrendingUp } from 'lucide-react';
 
 export default function ReviewFeed() {
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
   const [likedReviews, setLikedReviews] = useState<Set<string>>(new Set());
   const [connectedUsers, setConnectedUsers] = useState<Set<string>>(new Set());
-
-  useEffect(() => {
-    if (!loading && !user) {
-      navigate('/login');
-    }
-  }, [user, loading, navigate]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto mb-4"></div>
-          <p className="text-gray-400">Loading...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) {
-    return null;
-  }
 
   const handleLike = (reviewId: string) => {
     setLikedReviews(prev => {
@@ -55,11 +31,7 @@ export default function ReviewFeed() {
   };
 
   const handleConnect = (userId: string) => {
-    setConnectedUsers(prev => {
-      const newSet = new Set(prev);
-      newSet.add(userId);
-      return newSet;
-    });
+    setConnectedUsers(prev => new Set(prev).add(userId));
   };
 
   // Sort reviews by timestamp (most recent first)

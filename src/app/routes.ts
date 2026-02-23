@@ -1,10 +1,8 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import Home from './pages/Home';
 import TitleDetail from './pages/TitleDetail';
 import ReviewFeed from './pages/ReviewFeed';
 import Profile from './pages/Profile';
-import Login from './pages/Login';
-import SignUp from './pages/SignUp';
 import NotFound from './pages/NotFound';
 
 export const router = createBrowserRouter([
@@ -24,14 +22,9 @@ export const router = createBrowserRouter([
     path: '/profile',
     Component: Profile,
   },
-  {
-    path: '/login',
-    Component: Login,
-  },
-  {
-    path: '/signup',
-    Component: SignUp,
-  },
+  // Old login/signup links now just go to home (no sign-in anymore)
+  { path: '/login', element: <Navigate to="/" replace /> },
+  { path: '/signup', element: <Navigate to="/" replace /> },
   {
     path: '*',
     Component: NotFound,
